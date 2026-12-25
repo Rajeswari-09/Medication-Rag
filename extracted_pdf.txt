@@ -1,0 +1,119 @@
+--- Page 1 ---
+Enhanced LLM-Supported Medication
+Instructions
+Retrieval-Augmented Generation for Safe Patient Guidance
+Sarath Sriram A – CB.PS.I5DAS22143
+Department of Mathematics
+Project Review Presentation
+Sarath Sriram A – CB.PS.I5DAS22143 Medication Instruction RAG 1 / 10
+--- Page 2 ---
+Introduction
+Medication instructions are a critical component of patient safety and
+treatment adherence. However, traditional prescriptions and digital systems
+often suffer from ambiguity, missing dosage details, and complex medical
+terminology.
+Key Challenges in Medication Communication
+Unclear dosage and frequency information
+Medical jargon difficult for patients to understand
+Risk of misinformation or hallucination in AI-generated instructions
+Lack of personalized, structured explanations
+Aim
+To develop aRetrieval-Augmented Generation (RAG)system that produces
+accurate, safe, and patient-friendly medication instructions grounded in verified
+medical documents.
+Sarath Sriram A – CB.PS.I5DAS22143 Medication Instruction RAG 2 / 10
+--- Page 3 ---
+Problem Statement
+Large Language Models (LLMs) can generate fluent text but may
+produce unsafe or unsupported medical instructions when
+operating without verified context.
+Clinical Safety Context
+Incorrect dosage can cause adverse drug reactions
+Hallucinated medical claims threaten patient safety
+Generic outputs ignore patient age and usage conditions
+Need
+Grounded medical knowledge
+Structured instruction generation
+Reduced hallucination risk
+Sarath Sriram A – CB.PS.I5DAS22143 Medication Instruction RAG 3 / 10
+--- Page 4 ---
+Methodology (1/4): Data Collection & Structuring
+1. Patient Information Leaflet Collection
+Verified Patient Information Leaflets (PILs) are collected from trusted
+medical sources such as FDA OpenFDA and manufacturer databases.
+D={d 1, d2, . . . , d n}
+Each document contains dosage, warnings, indications, and
+administration details.
+2. Section-Based Chunking
+Each leaflet is segmented into semantically meaningful sections:
+di→ {c i1, ci2, . . . , c ik}
+Sections include dosage, warnings, usage instructions, and precautions.
+Sarath Sriram A – CB.PS.I5DAS22143 Medication Instruction RAG 4 / 10
+--- Page 5 ---
+Methodology (2/4): Embedding & Indexing
+3. Text Embedding
+Each chunk is converted into a dense semantic vector:
+vij=f embed (cij)∈Rp
+Sentence embedding models capture medical context and semantic
+similarity.
+4. Vector Database Indexing
+All embeddings are stored in a vector database:
+V={v ij}i,j
+Efficient similarity search is enabled using FAISS or ChromaDB.
+Sarath Sriram A – CB.PS.I5DAS22143 Medication Instruction RAG 5 / 10
+--- Page 6 ---
+Methodology (3/4): Query Processing & Retrieval
+5. Query Embedding
+User queries are embedded in the same vector space:
+q=f embed (q)
+6. Similarity Scoring
+Cosine similarity is used to rank document relevance:
+sij=q⊤vij
+∥q∥∥v ij∥
+Higher scores indicate stronger relevance.
+Sarath Sriram A – CB.PS.I5DAS22143 Medication Instruction RAG 6 / 10
+--- Page 7 ---
+Methodology (4/4): RAG-Based Generation
+7. Top-kContext Retrieval
+Ck= TopK{(c ij, sij)}
+Only the most relevant medical sections are selected.
+8. Retrieval-Augmented Generation
+The LLM generates instructions using verified context:
+r=f LLM(q⊕C k)
+This ensures factual accuracy and reduces hallucination.
+Sarath Sriram A – CB.PS.I5DAS22143 Medication Instruction RAG 7 / 10
+--- Page 8 ---
+System Flowchart
+(Workflow of Medication Instruction Generation using RAG)Sarath Sriram A – CB.PS.I5DAS22143 Medication Instruction RAG 8 / 10
+--- Page 9 ---
+Conclusion and Future Work
+Conclusion
+RAG significantly improves medication instruction accuracy
+Verified leaflet grounding reduces hallucinations
+Structured outputs enhance patient understanding and safety
+Improves adherence by presenting dosage and warnings in a
+patient-friendly format.
+Demonstrates the feasibility of deploying LLM-based systems
+in safety-critical healthcare domains.
+Future Work
+Multilingual medication instructions
+Integration with EHR and e-prescribing systems
+Clinical expert-in-the-loop validation
+Sarath Sriram A – CB.PS.I5DAS22143 Medication Instruction RAG 9 / 10
+--- Page 10 ---
+References
+de Jesus, D. R., et al. (2025).Enhanced LLM-supported
+instructions for medication use through retrieval-augmented
+generation. Computers in Biology and Medicine, 198, 111135.
+Lewis, P., Perez, E., Piktus, A., et al. (2020).
+Retrieval-Augmented Generation for Knowledge-Intensive NLP
+Tasks. Advances in Neural Information Processing Systems
+(NeurIPS).
+Xing, X., et al. (2024).MIRAGE: A medical information
+retrieval and generation benchmark for evaluating RAG
+systems in healthcare. Journal of Biomedical Informatics, 150,
+104548.
+Neha, F., Bhati, D., & Shukla, D. K. (2025).
+Retrieval-Augmented Generation (RAG) in Healthcare: A
+Comprehensive Review. AI, 6(9), 226.
+Sarath Sriram A – CB.PS.I5DAS22143 Medication Instruction RAG 10 / 10
