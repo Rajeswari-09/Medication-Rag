@@ -1,4 +1,4 @@
-# Enhanced LLM-Supported Medication Instructions (RAG System)
+# LLM-Based Medication Information Assistant (RAG System)
 
 This project implements a Retrieval-Augmented Generation (RAG) system that produces accurate, safe, and patient-friendly medication instructions grounded in verified medical documents.
 
